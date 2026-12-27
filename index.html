@@ -40,8 +40,6 @@ p{color:var(--sub);font-size:.85rem;margin:8px 0}
 <div class="row"><button id="add">写真を追加</button><button id="clear">すべて消す</button></div>
 <textarea id="text" aria-label="投稿文"></textarea>
 <p id="count"></p>
-<div class="row"><button id="save">元の画像を写真に保存</button></div>
-<p>共有画面で「画像を保存」（複数枚は「◯枚の画像を保存」）を選んでください。</p>
 <div class="row"><button id="again">一言を作り直す</button></div>
 <div class="row"><a id="post" class="btn main" target="_blank" rel="noopener">Xの投稿画面を開く</a></div>
 <div class="row"><button id="share">写真を付けて共有</button><button id="copy">テキストをコピー</button></div>
@@ -171,12 +169,6 @@ addEventListener("dragover",e=>e.preventDefault());
 addEventListener("drop",e=>e.preventDefault());
 $("text").oninput=count;
 $("again").onclick=()=>caption();
-$("save").onclick=async()=>{
-  const files=items.map(p=>p.file);
-  if(!navigator.canShare||!navigator.canShare({files})){$("msg").textContent="この画面では保存できません。iPhoneのSafariで開いてお試しください。";return}
-  try{await navigator.share({files})}
-  catch(e){if(e.name!=="AbortError")$("msg").textContent="保存できませんでした。枚数を減らすか、Safariで開いてお試しください。"}
-};
 $("share").onclick=async()=>{
   const data={files:asFiles(),text:$("text").value};
   const no="この画面では写真を共有できません。X側で写真を添付してください。";
