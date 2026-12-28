@@ -43,7 +43,7 @@ p{color:var(--sub);font-size:.85rem;margin:8px 0}
 <div class="row"><button id="again">一言を作り直す</button></div>
 <div class="row"><a id="post" class="btn main" target="_blank" rel="noopener">Xの投稿画面を開く</a></div>
 <div class="row"><button id="share">写真を付けて共有</button><button id="copy">テキストをコピー</button></div>
-<p>「Xの投稿画面を開く」で渡せるのは文章だけです。写真も渡すには「写真を付けて共有」で「X」を選んでください。文章が入らないときは貼り付けてください。</p>
+<p id="note">投稿画面には文章だけが入ります。写真はX側で添付してください。</p>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script>
@@ -169,6 +169,14 @@ addEventListener("dragover",e=>e.preventDefault());
 addEventListener("drop",e=>e.preventDefault());
 $("text").oninput=count;
 $("again").onclick=()=>caption();
+// claude.ai版は投稿画面、GitHub版は写真付き共有を使う
+if(window.claude||!navigator.canShare)$("share").hidden=true;
+else{
+  $("post").hidden=true;
+  $("share").classList.add("main");
+  $("post").parentNode.append($("share"));
+  $("note").textContent="共有画面で「X」を選んでください。文章が入らないときは貼り付けてください。";
+}
 $("share").onclick=async()=>{
   const data={files:asFiles(),text:$("text").value};
   const no="この画面では写真を共有できません。X側で写真を添付してください。";
